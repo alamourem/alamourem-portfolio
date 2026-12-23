@@ -9,13 +9,13 @@ interface Props {
 }
 
 const {
-  title = `${SITE.name} — Clinical Psychology, Behavioral Research & AI Evaluation`,
+  title = `${SITE.name} — Clinical Psychology & Behavioral Research`,
   description = SITE.tagline,
   canonicalPath = '/',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
-const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
+const ogImage = new URL(SITE.ogImagePath, SITE.domain).toString();
 ---
 
 <!doctype html>
@@ -35,7 +35,10 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mohammed Alamour — Clinical Psychology & Behavioral Research" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -75,8 +78,8 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 lg:gap-7 text-[0.9rem] text-ink-secondary">
           <a href="/#research" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Research</a>
-          <a href="/#labs" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Labs</a>
           <a href="/#experience" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Experience</a>
+          <a href="/#education" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Education</a>
           <a href="/#contact" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Contact</a>
           <a
             href={SITE.cvPath}
@@ -125,7 +128,6 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
       >
         <div class="flex flex-col gap-2.5 text-sm text-ink-secondary">
           <a href="/#research" class="mobile-nav-link py-1.5 hover:text-ink">Research</a>
-          <a href="/#labs" class="mobile-nav-link py-1.5 hover:text-ink">Open-Source Labs</a>
           <a href="/#experience" class="mobile-nav-link py-1.5 hover:text-ink">Experience</a>
           <a href="/#education" class="mobile-nav-link py-1.5 hover:text-ink">Education</a>
           <a href="/#methods" class="mobile-nav-link py-1.5 hover:text-ink">Methods &amp; Languages</a>
@@ -149,7 +151,6 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-secondary">
           <a href={`mailto:${SITE.email}`} class="hover:text-ink active:text-coral-ink transition-colors">{SITE.email}</a>
           <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-ink active:text-coral-ink transition-colors">LinkedIn</a>
-          <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="hover:text-ink active:text-coral-ink transition-colors">GitHub</a>
           <a href={SITE.cvPath} target="_blank" rel="noopener noreferrer" class="hover:text-ink active:text-coral-ink transition-colors">CV (PDF)</a>
         </div>
       </div>

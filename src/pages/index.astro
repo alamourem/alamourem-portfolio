@@ -4,7 +4,6 @@ import ResearchChart from '../components/ResearchChart.astro';
 import {
   SITE,
   FACE_PERCEPTION_STUDY,
-  OPEN_SOURCE_LABS,
   EXPERIENCE,
   EDUCATION,
   TOOLKIT,
@@ -25,7 +24,7 @@ import {
         </h1>
 
         <p class="mt-5 max-w-[62ch] text-[1.02rem] leading-[1.74] text-ink-secondary">
-          I’m <strong class="font-semibold text-ink">{SITE.name}</strong>, an M.A. student in Clinical Psychology at An-Najah National University (B.A. Psychology &amp; Philosophy, Ben-Gurion University). I design behavioral experiments in R and Python, conduct supervised clinical practicum sessions with at-risk youth, and build trilingual LLM safety benchmarks across Arabic, Hebrew, and English.
+          I’m <strong class="font-semibold text-ink">{SITE.name}</strong>, an M.A. student in Clinical Psychology at An-Najah National University and a Ben-Gurion University Psychology &amp; Philosophy graduate. My work combines quantitative behavioral experiments in R, SPSS, and Python with supervised clinical practicum and frontline youth support across Arabic, Hebrew, and English.
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-3.5">
@@ -133,91 +132,8 @@ import {
     </div>
   </section>
 
-  <!-- OPEN-SOURCE LABS -->
-  <section id="labs" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
-    <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="font-mono text-xs text-sage">Open-Source Benchmarks &amp; Tools</p>
-          <h2 class="mt-1.5 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
-            Evaluation &amp; Quantitative Code
-          </h2>
-        </div>
-        <a
-          href={SITE.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="editorial-link inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-sm font-medium"
-        >
-          <span>All repositories on GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-
-      <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {OPEN_SOURCE_LABS.map((lab) => (
-          <article class="card-surface card-surface-hover flex flex-col justify-between rounded-2xl p-6">
-            <div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px]">
-                <span class="font-medium text-sage">{lab.statusLabel}</span>
-                <a
-                  href={lab.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="whitespace-nowrap text-ink-muted hover:text-ink active:text-coral-ink transition-colors"
-                >
-                  {lab.repoName} ↗
-                </a>
-              </div>
-
-              <h3 class="mt-3.5 font-serif text-[1.35rem] font-medium leading-snug text-ink">
-                <a href={lab.slug} class="hover:text-sage transition-colors">
-                  {lab.title}
-                </a>
-              </h3>
-              <p class="mt-1 font-mono text-[11px] text-ink-muted">{lab.subtitle}</p>
-              <p class="mt-3 text-sm leading-relaxed text-ink-secondary">{lab.summary}</p>
-
-              <ul class="mt-4 space-y-2 border-t border-border/80 pt-4 text-xs leading-relaxed text-ink-secondary">
-                {lab.highlights.map((h) => (
-                  <li class="flex gap-2">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage-swatch" aria-hidden="true"></span>
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="mt-5 border-t border-border/80 pt-4">
-              <p class="font-mono text-[11px] text-ink-muted">
-                {lab.stack.join(' · ')}
-              </p>
-              <div class="mt-4 flex flex-wrap items-center gap-4">
-                <a
-                  href={lab.slug}
-                  class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-canvas hover:bg-ink-deep active:ring-2 active:ring-coral transition-colors"
-                >
-                  <span>Explore Project</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <a
-                  href={lab.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="editorial-link text-xs font-medium"
-                >
-                  GitHub Source ↗
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- CLINICAL & APPLIED EXPERIENCE (De-carded 2-column academic timeline) -->
-  <section id="experience" class="scroll-mt-24 border-t border-border bg-surface/45 py-16 sm:py-20">
+  <section id="experience" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
       <div class="max-w-[62ch]">
         <h2 class="font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
@@ -260,7 +176,7 @@ import {
   </section>
 
   <!-- EDUCATION (De-carded 2-column ruled layout) -->
-  <section id="education" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
+  <section id="education" class="scroll-mt-24 border-t border-border bg-surface/50 py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
       <h2 class="font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
         Education
@@ -284,7 +200,7 @@ import {
   </section>
 
   <!-- METHODS & LANGUAGES (De-carded ruled columns, zero progress bars) -->
-  <section id="methods" class="scroll-mt-24 border-t border-border bg-surface/55 py-16 sm:py-20">
+  <section id="methods" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
       <h2 class="font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
         Methods &amp; Languages
@@ -387,14 +303,6 @@ import {
               class="editorial-link"
             >
               LinkedIn ↗
-            </a>
-            <a
-              href={SITE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="editorial-link"
-            >
-              GitHub ↗
             </a>
             <a
               href={SITE.cvPath}

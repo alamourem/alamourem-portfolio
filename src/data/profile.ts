@@ -44,9 +44,9 @@ export interface TrilingualVignette {
 
 export const SITE = {
   name: 'Mohammed Alamour',
-  headline: 'Clinical psychology, behavioral experiments, and trilingual AI evaluation.',
+  headline: 'Clinical psychology, behavioral research, and youth work.',
   tagline:
-    'M.A. student in Clinical Psychology at An-Najah National University (B.A. Psychology & Philosophy, Ben-Gurion University). Experimental research in R and Python, youth clinical practicum, and trilingual LLM safety evaluation across Arabic, Hebrew, and English.',
+    'M.A. student in Clinical Psychology at An-Najah National University (B.A. Psychology & Philosophy, Ben-Gurion University). Experimental behavioral research in R, SPSS, and Python alongside supervised clinical practicum and youth work across Arabic, Hebrew, and English.',
   location: "Be'er Sheva, Israel",
   languagesShort: 'Arabic, Hebrew & English',
   workModes: 'South Israel · Remote',
@@ -56,8 +56,9 @@ export const SITE = {
   github: 'https://github.com/alamourem',
   cvPath: '/CV-Mohammed-Alamour-Research.pdf',
   portraitPath: '/images/mohammed-alamour-portrait.jpg',
+  ogImagePath: '/images/og-card.png',
   availabilityNote:
-    "Open to part-time (50%–80%) research assistant, human-AI behavioral evaluation, and clinical support roles in Be'er Sheva / South Israel, Remote, or relocation for strong research teams.",
+    "Open to part-time (50%–80%) research assistant, behavioral research, and clinical support roles in Be'er Sheva / South Israel, Remote, or relocation for strong research teams.",
 };
 
 export const OPEN_SOURCE_LABS: LabProject[] = [
@@ -250,7 +251,7 @@ export const FACE_PERCEPTION_STUDY = {
       'Both face gender (p = .007) and presentation mode (p = .048) shifted directional bias: dynamic motion cut male age overestimation from +3.13 to +0.76 years and nudged female faces from slight overestimation (+0.39) to underestimation (−0.18).',
   },
   measurementTakeaway:
-    'Flat aggregate accuracy does not guarantee unbiased measurement. When input modality (static vs. dynamic) and demographic attributes shift error direction in opposite ways, MAE cancels them out. The same decomposition matters directly when auditing computer-vision age estimators and human-AI evaluation benchmarks.',
+    'Flat aggregate accuracy does not guarantee unbiased perception. When stimulus modality (static vs. dynamic) and demographic attributes shift error direction in opposite ways, absolute error cancels them out—making it essential to inspect signed error alongside overall accuracy in behavioral experiments and applied evaluation.',
   references: [
     'Ambadar, Z., Schooler, J. W., & Cohn, J. F. (2005). Deciphering the enigmatic face: The importance of facial dynamics to interpreting subtle facial expressions. Psychological Science, 16(5), 403–410.',
     'Baltrusaitis, T., Mahmoud, M., & Robinson, P. (2015). Cross-dataset learning and person-specific normalisation for automatic Action Unit detection. IEEE International Conference on Automatic Face and Gesture Recognition (FG), 1–6.',
@@ -359,9 +360,9 @@ export const TOOLKIT = {
     tools: ['R', 'SPSS', 'Python', 'Qualtrics', 'Microsoft Excel'],
     methods: [
       'Within-subjects & factorial experimental design',
-      'Repeated-measures ANOVA, Friedman & Wilcoxon parity tests',
-      'Inter-rater reliability (Cohen’s κ, Krippendorff’s α) & power curves',
-      'Multilingual LLM safety & cultural evaluation rubrics',
+      'Repeated-measures ANOVA & quantitative data analysis',
+      'Qualtrics experiment setup & counterbalanced stimulus protocols',
+      'Participant coordination, data cleaning & findings presentation',
     ],
   },
   clinical: {
