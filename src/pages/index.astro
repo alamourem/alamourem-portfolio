@@ -5,6 +5,7 @@ import {
   SITE,
   HIGHLIGHTS,
   FACE_PERCEPTION_STUDY,
+  OPEN_SOURCE_LABS,
   EXPERIENCE,
   EDUCATION,
   TOOLKIT,
@@ -167,54 +168,108 @@ import {
     </div>
   </section>
 
-  <!-- IN PROGRESS & UPCOMING LABS -->
-  <section id="labs" class="scroll-mt-24 border-t border-border py-14 sm:py-16">
+  <!-- OPEN-SOURCE LABS & GRADUATE TRACK -->
+  <section id="labs" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">02 · Ongoing &amp; Next</p>
-      <h2 class="mt-2 font-serif text-2xl font-medium text-ink sm:text-3xl">
-        Current Research Track &amp; Upcoming Work
-      </h2>
-
-      <div class="mt-7 grid gap-5 md:grid-cols-2">
-        <article class="card-surface rounded-2xl p-6">
-          <div class="flex items-center justify-between gap-3">
-            <span class="rounded-full bg-sage-soft px-3 py-1 font-mono text-[11px] font-medium text-sage-dark">
-              In Progress
-            </span>
-            <span class="font-mono text-xs text-ink-muted">2026 – 2028</span>
-          </div>
-          <h3 class="mt-4 font-serif text-xl font-medium text-ink">
-            M.A. Thesis in Clinical Psychology
-          </h3>
-          <p class="mt-1 text-xs font-medium text-ink-muted">An-Najah National University</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-            Currently in the hypothesis-formulation stage alongside graduate coursework and clinical practicum at Irfad Emergency Center. Research design details and findings will be published here as the study progresses.
-          </p>
-        </article>
-
-        <article class="card-surface rounded-2xl p-6">
-          <div class="flex items-center justify-between gap-3">
-            <span class="rounded-full bg-surface px-3 py-1 font-mono text-[11px] font-medium text-ink-muted border border-border">
-              Upcoming Lab Shelf
-            </span>
-            <a
-              href={SITE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-mono text-xs text-sage hover:underline"
-            >
-              github.com/alamourem ↗
-            </a>
-          </div>
-          <h3 class="mt-4 font-serif text-xl font-medium text-ink">
-            Human-AI &amp; Multilingual Evaluation Projects
-          </h3>
-          <p class="mt-1 text-xs font-medium text-ink-muted">Arabic · Hebrew · English · Open Notebooks</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-            Building reproducible behavioral and trilingual LLM evaluation artifacts grounded in psychological methodology. New open-source notebooks, rubrics, and public psychology writing will be added here as they are completed.
-          </p>
-        </article>
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">02 · Open-Source Labs &amp; Ongoing Research</p>
+          <h2 class="mt-2 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
+            Human-AI Evaluation &amp; Quantitative Tools
+          </h2>
+        </div>
+        <a
+          href={SITE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-dark transition-colors"
+        >
+          <span>View all on GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        {OPEN_SOURCE_LABS.map((lab) => (
+          <article class="card-surface card-surface-hover flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-sage-soft px-3 py-1 font-mono text-[10.5px] font-medium text-sage-dark">
+                  {lab.badge}
+                </span>
+                <a
+                  href={lab.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-[11px] text-ink-muted hover:text-sage transition-colors"
+                >
+                  {lab.repoName} ↗
+                </a>
+              </div>
+
+              <h3 class="mt-4 font-serif text-xl font-medium leading-snug text-ink">
+                <a href={lab.slug} class="hover:text-sage transition-colors">
+                  {lab.title}
+                </a>
+              </h3>
+              <p class="mt-1 font-mono text-[11px] text-ink-muted">{lab.subtitle}</p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-secondary">{lab.summary}</p>
+
+              <ul class="mt-4 space-y-1.5 border-t border-border/75 pt-3.5 text-xs leading-relaxed text-ink-secondary">
+                {lab.highlights.map((h) => (
+                  <li class="flex gap-2">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage/65" aria-hidden="true"></span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-border/75">
+              <div class="flex flex-wrap gap-1.5">
+                {lab.stack.map((tech) => (
+                  <span class="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[10.5px] text-ink-secondary">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <a
+                  href={lab.slug}
+                  class="inline-flex items-center gap-1.5 rounded-full bg-sage px-4 py-1.5 text-xs font-medium text-canvas hover:bg-sage-dark transition-colors"
+                >
+                  <span>Explore Project</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href={lab.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-sage transition-colors"
+                >
+                  <span>GitHub Source</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- M.A. Thesis Progress Banner -->
+      <article class="mt-5 rounded-2xl border border-border bg-surface/65 p-5 sm:p-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="rounded-full border border-sage/30 bg-elevated px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-sage-dark">
+              Graduate Thesis · In Progress
+            </span>
+            <span class="font-mono text-xs text-ink-muted">An-Najah National University · 2026–2028</span>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Currently formulating my M.A. thesis hypothesis in Clinical Psychology alongside clinical practicum at Irfad Emergency Center. Study design and findings will be added here as the thesis progresses.
+          </p>
+        </div>
+      </article>
     </div>
   </section>
 

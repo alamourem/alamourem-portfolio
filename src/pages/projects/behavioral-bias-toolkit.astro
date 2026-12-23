@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { OPEN_SOURCE_LABS, SITE } from '../../data/profile';
+
+const project = OPEN_SOURCE_LABS[1];
+
+const parityRows = [
+  { metric: 'Accuracy (MAE)', factor: 'Face Gender', pyF: '0.943', rF: '0.9430', pyP: '0.3416', rP: '0.3416', etaP: '0.039', sig: false },
+  { metric: 'Accuracy (MAE)', factor: 'Presentation Mode', pyF: '0.081', rF: '0.0813', pyP: '0.7781', rP: '0.7781', etaP: '0.004', sig: false },
+  { metric: 'Accuracy (MAE)', factor: 'Gender × Mode', pyF: '0.065', rF: '0.0646', pyP: '0.8017', rP: '0.8017', etaP: '0.003', sig: false },
+  { metric: 'Directional Bias', factor: 'Face Gender', pyF: '29.534', rF: '29.5344', pyP: '< .0001', rP: '0.000016', etaP: '0.562', sig: true },
+  { metric: 'Directional Bias', factor: 'Presentation Mode', pyF: '21.142', rF: '21.1419', pyP: '0.0001', rP: '0.000127', etaP: '0.479', sig: true },
+  { metric: 'Directional Bias', factor: 'Gender × Mode', pyF: '2.393', rF: '2.3930', pyP: '0.1355', rP: '0.135529', etaP: '0.094', sig: false },
+];
+---
+
+<BaseLayout
+  title={`${project.title} — ${SITE.name}`}
+  description={project.summary}
+  canonicalPath="/projects/behavioral-bias-toolkit/"
+>
+  <article class="mx-auto max-w-4xl px-6 pt-12 pb-16 sm:px-8 sm:pt-16">
+    <a
+      href="/#labs"
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-sage transition-colors"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Back to portfolio</span>
+    </a>
+
+    <header class="mt-6 border-b border-border pb-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="rounded-full bg-sage-soft px-3 py-1 font-mono text-[11px] font-medium text-sage-dark">
+          {project.badge}
+        </span>
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs text-sage hover:underline"
+        >
+          github.com/{project.repoName} ↗
+        </a>
+      </div>
+
+      <h1 class="mt-4 font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">
+        {project.title}
+      </h1>
+      <p class="mt-4 text-[0.98rem] leading-[1.75] text-ink-secondary">
+        {project.summary}
+      </p>
+    </header>
+
+    <!-- Core Modules -->
+    <section class="mt-10">
+      <h2 class="font-serif text-2xl font-medium text-ink">Toolkit Architecture</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-border bg-elevated p-5">
+          <p class="font-mono text-xs text-sage">src/bias_toolkit/anova.py</p>
+          <h3 class="mt-1.5 font-serif text-lg font-medium text-ink">Exact 2×2 Repeated-Measures ANOVA</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-secondary">
+            Zero-SciPy implementation computing Type-III sums of squares, exact F-distribution p-values via regularized incomplete beta, partial η²p, generalized η²G, paired Cohen’s dz, and Cousineau–Morey 95% within-subjects CIs across both MAE and Signed Bias.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-elevated p-5">
+          <p class="font-mono text-xs text-sage">r/bias_analysis.R</p>
+          <h3 class="mt-1.5 font-serif text-lg font-medium text-ink">Base-R Cross-Validation Script</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-secondary">
+            Zero-CRAN companion script running the exact same 2×2 within-subjects model via <code class="font-mono">stats::aov()</code>. Automated Python unit tests execute <code class="font-mono">Rscript</code> directly and assert numerical parity.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-elevated p-5">
+          <p class="font-mono text-xs text-sage">src/bias_toolkit/qualtrics.py</p>
+          <h3 class="mt-1.5 font-serif text-lg font-medium text-ink">Qualtrics Counterbalanced Cleaner</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-secondary">
+            Transforms wide Set A / Set B Qualtrics survey exports into tidy trial-level CSVs with automated completion-ratio thresholds, missing-response exclusion, and range checks.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-elevated p-5">
+          <p class="font-mono text-xs text-sage">src/bias_toolkit/power.py</p>
+          <h3 class="mt-1.5 font-serif text-lg font-medium text-ink">Monte Carlo Power &amp; Sample-Size Curves</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-secondary">
+            Simulates repeated-measures statistical power across candidate sample sizes (e.g., N = 17 → 64), built directly to support replication planning after my BGU face-perception study.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Python <-> R Cross-Validation Table -->
+    <section class="mt-12">
+      <h2 class="font-serif text-2xl font-medium text-ink">Verified Python ↔ Base R Parity (Synthetic N = 24 Fixture)</h2>
+      <p class="mt-2 text-sm text-ink-secondary">
+        On the included deterministic synthetic fixture (<code class="font-mono text-xs">data/synthetic_replication_demo.csv</code>, 1,440 simulated trials — <em>not</em> raw human participant records), both Python and base R produce identical F-statistics, p-values, and effect sizes while demonstrating the exact flat-accuracy vs. directional-bias divergence phenomenon.
+      </p>
+
+      <div class="mt-5 rounded-2xl border border-border bg-elevated p-5 overflow-x-auto">
+        <table class="w-full text-left text-xs tabular-nums">
+          <thead class="border-b border-border text-ink-muted">
+            <tr>
+              <th class="py-2 pr-3 font-medium">Outcome</th>
+              <th class="py-2 px-3 font-medium">Factor</th>
+              <th class="py-2 px-3 font-medium">Python F</th>
+              <th class="py-2 px-3 font-medium">Base R F</th>
+              <th class="py-2 px-3 font-medium">Python p</th>
+              <th class="py-2 px-3 font-medium">Base R p</th>
+              <th class="py-2 pl-3 font-medium">η²p</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border/70 text-ink-secondary">
+            {parityRows.map((row) => (
+              <tr class:list={[row.sig && 'bg-sage-soft/45 text-ink font-medium']}>
+                <td class="py-2.5 pr-3">{row.metric}</td>
+                <td class="py-2.5 px-3">{row.factor}</td>
+                <td class="py-2.5 px-3 font-mono">{row.pyF}</td>
+                <td class="py-2.5 px-3 font-mono">{row.rF}</td>
+                <td class="py-2.5 px-3 font-mono">{row.pyP}</td>
+                <td class="py-2.5 px-3 font-mono">{row.rP}</td>
+                <td class="py-2.5 pl-3 font-mono">{row.etaP}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CLI Usage -->
+    <section class="mt-12 rounded-2xl border border-border bg-surface/65 p-6">
+      <h2 class="font-serif text-xl font-medium text-ink">Reproducible CLI Quickstart</h2>
+      <pre class="mt-3 overflow-x-auto rounded-xl border border-border bg-elevated p-4 font-mono text-xs leading-relaxed text-ink-secondary"><code>python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m bias_toolkit.cli analyze --input data/synthetic_replication_demo.csv
+Rscript r/bias_analysis.R data/synthetic_replication_demo.csv
+PYTHONPATH=src python3 -m bias_toolkit.cli power --ns 17 24 36 48 64 --sims 300</code></pre>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full bg-sage px-5 py-2 text-xs font-medium text-canvas hover:bg-sage-dark transition-colors"
+        >
+          <span>Inspect Full Repository on GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="/research/face-perception-age-estimation/"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-sage hover:underline"
+        >
+          <span>Read the motivating BGU Face-Perception Study →</span>
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
