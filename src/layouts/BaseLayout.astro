@@ -9,7 +9,7 @@ interface Props {
 }
 
 const {
-  title = `${SITE.name} — Behavioral Research, Human-AI Evaluation & Clinical Psychology`,
+  title = `${SITE.name} — Clinical Psychology, Behavioral Research & AI Evaluation`,
   description = SITE.tagline,
   canonicalPath = '/',
 } = Astro.props;
@@ -35,7 +35,7 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -51,19 +51,19 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
   <body class="min-h-screen flex flex-col bg-canvas text-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-sage focus:text-canvas focus:rounded-md focus:text-sm"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-canvas focus:rounded-md focus:text-sm"
     >
       Skip to content
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-border/80 bg-canvas/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
+    <header class="sticky top-0 z-40 border-b border-border/85 bg-canvas/92 backdrop-blur-md">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3.5 sm:px-8">
         <a
           href="/"
           class="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-ink hover:text-sage transition-colors"
         >
           <span
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sage text-[13px] font-serif font-medium tracking-wide text-canvas transition-colors group-hover:bg-sage-dark"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-sage-swatch/35 bg-ink text-[13px] font-serif font-medium tracking-wide text-canvas transition-colors group-hover:border-coral/70"
             aria-hidden="true"
           >
             MA
@@ -73,18 +73,16 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
           </span>
         </a>
 
-        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-[0.9rem] text-ink-secondary">
-          <a href="/#research" class="hover:text-ink transition-colors">Research</a>
-          <a href="/#labs" class="hover:text-ink transition-colors">Labs</a>
-          <a href="/#experience" class="hover:text-ink transition-colors">Experience</a>
-          <a href="/#education" class="hover:text-ink transition-colors">Education</a>
-          <a href="/#toolkit" class="hover:text-ink transition-colors">Toolkit</a>
-          <a href="/#contact" class="hover:text-ink transition-colors">Contact</a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 lg:gap-7 text-[0.9rem] text-ink-secondary">
+          <a href="/#research" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Research</a>
+          <a href="/#labs" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Labs</a>
+          <a href="/#experience" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Experience</a>
+          <a href="/#contact" class="whitespace-nowrap hover:text-ink active:text-coral-ink transition-colors">Contact</a>
           <a
             href={SITE.cvPath}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3.5 py-1.5 text-[0.83rem] font-medium text-ink hover:border-sage hover:text-sage transition-colors"
+            class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3.5 py-1.5 text-[0.83rem] font-medium text-ink hover:border-ink hover:bg-surface active:border-coral transition-colors"
           >
             <span>CV</span>
             <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -93,14 +91,17 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
           </a>
         </nav>
 
-        <div class="flex md:hidden items-center gap-3">
+        <div class="flex md:hidden items-center gap-2.5 shrink-0">
           <a
             href={SITE.cvPath}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full border border-border-strong bg-elevated px-3 py-1 text-xs font-medium text-ink"
+            class="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border border-border-strong bg-elevated px-3 py-1.5 text-xs font-medium text-ink active:border-coral"
           >
-            CV (PDF)
+            <span>CV</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 2.5v7.5m0 0L5.25 7.25M8 10l2.75-2.75M3 13h10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </a>
           <button
             type="button"
@@ -108,7 +109,7 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
             aria-expanded="false"
             aria-controls="mobile-nav"
             aria-label="Toggle navigation menu"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-ink hover:bg-surface"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-ink hover:bg-surface active:border-coral"
           >
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke-linecap="round" />
@@ -122,13 +123,13 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
         aria-label="Mobile navigation"
         class="hidden md:hidden border-t border-border bg-elevated px-6 py-4"
       >
-        <div class="flex flex-col gap-3 text-sm text-ink-secondary">
-          <a href="/#research" class="mobile-nav-link py-1 hover:text-ink">Research</a>
-          <a href="/#labs" class="mobile-nav-link py-1 hover:text-ink">Labs &amp; Open-Source</a>
-          <a href="/#experience" class="mobile-nav-link py-1 hover:text-ink">Experience</a>
-          <a href="/#education" class="mobile-nav-link py-1 hover:text-ink">Education</a>
-          <a href="/#toolkit" class="mobile-nav-link py-1 hover:text-ink">Toolkit</a>
-          <a href="/#contact" class="mobile-nav-link py-1 hover:text-ink">Contact</a>
+        <div class="flex flex-col gap-2.5 text-sm text-ink-secondary">
+          <a href="/#research" class="mobile-nav-link py-1.5 hover:text-ink">Research</a>
+          <a href="/#labs" class="mobile-nav-link py-1.5 hover:text-ink">Open-Source Labs</a>
+          <a href="/#experience" class="mobile-nav-link py-1.5 hover:text-ink">Experience</a>
+          <a href="/#education" class="mobile-nav-link py-1.5 hover:text-ink">Education</a>
+          <a href="/#methods" class="mobile-nav-link py-1.5 hover:text-ink">Methods &amp; Languages</a>
+          <a href="/#contact" class="mobile-nav-link py-1.5 hover:text-ink">Contact</a>
         </div>
       </nav>
     </header>
@@ -137,19 +138,19 @@ const ogImage = new URL(SITE.portraitPath, SITE.domain).toString();
       <slot />
     </main>
 
-    <footer class="mt-20 border-t border-border bg-surface/65">
+    <footer class="mt-16 border-t border-border bg-surface/65">
       <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
           <p class="font-serif text-[0.98rem] text-ink">{SITE.name}</p>
           <p class="mt-0.5 text-xs text-ink-muted">
-            {SITE.location} · Arabic, Hebrew &amp; English
+            {SITE.location} · {SITE.languagesShort}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-secondary">
-          <a href={`mailto:${SITE.email}`} class="hover:text-sage transition-colors">{SITE.email}</a>
-          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sage transition-colors">LinkedIn</a>
-          <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="hover:text-sage transition-colors">GitHub</a>
-          <a href={SITE.cvPath} target="_blank" rel="noopener noreferrer" class="hover:text-sage transition-colors">CV (PDF)</a>
+          <a href={`mailto:${SITE.email}`} class="hover:text-ink active:text-coral-ink transition-colors">{SITE.email}</a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-ink active:text-coral-ink transition-colors">LinkedIn</a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="hover:text-ink active:text-coral-ink transition-colors">GitHub</a>
+          <a href={SITE.cvPath} target="_blank" rel="noopener noreferrer" class="hover:text-ink active:text-coral-ink transition-colors">CV (PDF)</a>
         </div>
       </div>
     </footer>

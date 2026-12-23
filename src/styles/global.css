@@ -5,21 +5,28 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #F7F5F0;
-  --color-surface: #EFECE4;
-  --color-elevated: #FCFBF8;
-  --color-border: #DDD7CB;
-  --color-border-strong: #C5BCAE;
+  /* Official Psykholog Visual Identity Palette (V4)
+     Ivory #F6F2EB · Charcoal #30343B · Sage #8FAF9B · Coral #FF7A78 (least used) */
+  --color-canvas: #F6F2EB;
+  --color-surface: #EDE7DC;
+  --color-elevated: #FBF9F5;
+  --color-border: #DDD5C7;
+  --color-border-strong: #C4BBA9;
 
-  --color-ink: #1F1E1C;
-  --color-ink-secondary: #4D4A43;
-  --color-ink-muted: #736E64;
+  --color-ink: #30343B;
+  --color-ink-deep: #23262C;
+  --color-ink-secondary: #4A4F57;
+  --color-ink-muted: #5E636B;
 
-  --color-sage: #3F5E4D;
-  --color-sage-dark: #2E4739;
-  --color-sage-soft: #E5EDE8;
-  --color-clay: #9E5A3C;
-  --color-clay-soft: #F3E7E1;
+  --color-sage-swatch: #8FAF9B;
+  --color-sage: #3D5E4D;
+  --color-sage-dark: #2D493B;
+  --color-sage-soft: #E6EFE9;
+
+  /* Coral: strictly restrained micro-accent for rare click/focus/interactive feedback */
+  --color-coral: #FF7A78;
+  --color-coral-ink: #B3403E;
+  --color-coral-soft: #FCECEB;
 }
 
 @layer base {
@@ -44,14 +51,25 @@
     letter-spacing: -0.015em;
   }
 
-  ::selection {
-    background-color: #D7E3DC;
-    color: #1F1E1C;
+  /* Script-aware RTL typography (prevent broken Arabic ligatures) */
+  :lang(ar) {
+    letter-spacing: 0 !important;
+    line-height: 1.78;
   }
 
+  :lang(he) {
+    line-height: 1.72;
+  }
+
+  ::selection {
+    background-color: #D7E5DC;
+    color: #23262C;
+  }
+
+  /* Intentional coral focus ring: invisible during passive reading, sharp on keyboard/click focus */
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-sage);
+    outline: 2px solid var(--color-coral);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -65,15 +83,85 @@
   border-color: var(--color-border);
 }
 
+/* Editorial link underline with restrained coral hover/click moment */
+.editorial-link {
+  color: var(--color-sage);
+  text-decoration: underline;
+  text-decoration-color: rgba(143, 175, 155, 0.55);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.editorial-link:hover {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-coral);
+}
+
+.editorial-link:active {
+  color: var(--color-coral-ink);
+}
+
 .card-surface {
   background-color: var(--color-elevated);
   border: 1px solid var(--color-border);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .card-surface-hover:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: 0 10px 30px -18px rgba(31, 30, 28, 0.16);
+  border-color: var(--color-sage-swatch);
+  box-shadow: 0 12px 28px -20px rgba(48, 52, 59, 0.22);
+}
+
+/* Segmented & pill tabs: CSS-owned active states so :hover never breaks contrast */
+.seg-tab {
+  color: var(--color-ink-secondary);
+  background-color: transparent;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.seg-tab:hover {
+  color: var(--color-ink);
+}
+
+.seg-tab[aria-selected="true"],
+.seg-tab[aria-selected="true"]:hover {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.seg-tab:active {
+  box-shadow: inset 0 0 0 1.5px var(--color-coral);
+}
+
+.pill-tab {
+  color: var(--color-ink-secondary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.pill-tab:hover {
+  color: var(--color-ink);
+  border-color: var(--color-sage-swatch);
+}
+
+.pill-tab[aria-selected="true"],
+.pill-tab[aria-selected="true"]:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.pill-tab:active {
+  border-color: var(--color-coral);
+}
+
+/* Copy button rare coral confirmation flash */
+.copy-confirmed {
+  border-color: var(--color-coral) !important;
+  background-color: var(--color-coral-soft) !important;
+  color: var(--color-coral-ink) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

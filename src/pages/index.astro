@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ResearchChart from '../components/ResearchChart.astro';
 import {
   SITE,
-  HIGHLIGHTS,
   FACE_PERCEPTION_STUDY,
   OPEN_SOURCE_LABS,
   EXPERIENCE,
@@ -17,23 +16,22 @@ import {
   <section class="mx-auto max-w-5xl px-6 pt-12 pb-14 sm:px-8 sm:pt-18 sm:pb-16">
     <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12">
       <div class="md:col-span-7 lg:col-span-8">
-        <p class="inline-flex items-center gap-2 rounded-full border border-sage/25 bg-sage-soft/75 px-3 py-1 text-[11px] sm:text-xs font-medium text-sage-dark">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sage" aria-hidden="true"></span>
-          <span>{SITE.shortTitle}</span>
+        <p class="font-mono text-xs text-sage">
+          {SITE.location} · {SITE.languagesShort}
         </p>
 
-        <h1 class="mt-5 font-serif text-4xl font-medium leading-[1.12] text-ink sm:text-5xl lg:text-[3.35rem]">
-          Bridging empirical behavioral research, clinical practice, and human-AI evaluation.
+        <h1 class="mt-3.5 font-serif text-4xl font-medium leading-[1.12] text-ink sm:text-5xl lg:text-[3.3rem]">
+          {SITE.headline}
         </h1>
 
-        <p class="mt-5 max-w-2xl text-[1.03rem] leading-[1.72] text-ink-secondary">
-          I’m <strong class="font-semibold text-ink">{SITE.name}</strong> — an M.A. student in Clinical Psychology at An-Najah National University and a Ben-Gurion University Psychology &amp; Philosophy graduate. I combine experimental design, quantitative analysis, frontline clinical work with at-risk youth, and native trilingual depth across Arabic, Hebrew, and English.
+        <p class="mt-5 max-w-[62ch] text-[1.02rem] leading-[1.74] text-ink-secondary">
+          I’m <strong class="font-semibold text-ink">{SITE.name}</strong>, an M.A. student in Clinical Psychology at An-Najah National University (B.A. Psychology &amp; Philosophy, Ben-Gurion University). I design behavioral experiments in R and Python, conduct supervised clinical practicum sessions with at-risk youth, and build trilingual LLM safety benchmarks across Arabic, Hebrew, and English.
         </p>
 
-        <div class="mt-7 flex flex-wrap items-center gap-3">
+        <div class="mt-7 flex flex-wrap items-center gap-3.5">
           <a
             href="#research"
-            class="inline-flex items-center gap-2 rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-canvas shadow-xs hover:bg-sage-dark transition-colors"
+            class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas shadow-xs hover:bg-ink-deep active:ring-2 active:ring-coral transition-colors"
           >
             <span>Explore Research</span>
             <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -44,7 +42,7 @@ import {
             href={SITE.cvPath}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full border border-border-strong bg-elevated px-5 py-2.5 text-sm font-medium text-ink hover:border-sage hover:text-sage transition-colors"
+            class="inline-flex items-center gap-2 rounded-full border border-border-strong bg-elevated px-5 py-2.5 text-sm font-medium text-ink hover:border-ink hover:bg-surface active:border-coral transition-colors"
           >
             <span>Download CV</span>
             <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -53,20 +51,16 @@ import {
           </a>
           <a
             href="#contact"
-            class="inline-flex items-center px-3 py-2.5 text-sm font-medium text-ink-secondary hover:text-sage transition-colors"
+            class="editorial-link px-1.5 py-2 text-sm font-medium"
           >
             Contact →
           </a>
         </div>
-
-        <p class="mt-6 font-mono text-xs text-ink-muted">
-          {SITE.location} · {SITE.workModes}
-        </p>
       </div>
 
       <div class="md:col-span-5 lg:col-span-4">
-        <figure class="mx-auto max-w-[300px] md:max-w-none">
-          <div class="overflow-hidden rounded-2xl border border-border bg-surface p-2 shadow-sm">
+        <figure class="mx-auto max-w-[290px] md:max-w-none">
+          <div class="overflow-hidden rounded-2xl border border-border bg-elevated p-2 shadow-xs">
             <img
               src={SITE.portraitPath}
               alt="Portrait of Mohammed Alamour"
@@ -76,138 +70,107 @@ import {
             />
           </div>
           <figcaption class="mt-2.5 flex items-center justify-between px-1 font-mono text-[11px] text-ink-muted">
-            <span>Be’er Sheva, Israel</span>
+            <span>{SITE.workModes}</span>
             <span>AR · HE · EN</span>
           </figcaption>
         </figure>
       </div>
     </div>
-
-    <!-- At-a-glance scholarly strip -->
-    <div class="mt-12 grid gap-3.5 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
-      {HIGHLIGHTS.map((item) => (
-        <div class="rounded-xl border border-border/85 bg-elevated/80 px-4 py-3.5">
-          <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-muted">{item.label}</p>
-          <p class="mt-1 font-serif text-[1.02rem] font-medium text-ink">{item.value}</p>
-          <p class="mt-0.5 text-xs text-ink-secondary">{item.detail}</p>
-        </div>
-      ))}
-    </div>
   </section>
 
-  <!-- FEATURED RESEARCH -->
+  <!-- SELECTED RESEARCH -->
   <section id="research" class="scroll-mt-24 border-t border-border bg-surface/55 py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">01 · Featured Research</p>
-          <h2 class="mt-2 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
+          <p class="font-mono text-xs text-sage">Selected Research</p>
+          <h2 class="mt-1.5 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
             {FACE_PERCEPTION_STUDY.shortTitle}
           </h2>
         </div>
         <a
           href={FACE_PERCEPTION_STUDY.slug}
-          class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-dark transition-colors"
+          class="editorial-link inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-sm font-medium"
         >
           <span>Read full case study</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <p class="mt-3 font-mono text-xs text-ink-muted">
+      <p class="mt-2.5 font-mono text-xs text-ink-muted">
         {FACE_PERCEPTION_STUDY.institution} · {FACE_PERCEPTION_STUDY.year} · {FACE_PERCEPTION_STUDY.platform}
       </p>
 
-      <p class="mt-4 max-w-3xl text-[0.98rem] leading-[1.72] text-ink-secondary">
+      <p class="mt-4 max-w-[68ch] text-[0.98rem] leading-[1.74] text-ink-secondary">
         {FACE_PERCEPTION_STUDY.summary}
       </p>
 
-      <!-- Key Stats Grid -->
-      <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Ruled Key Stats Strip (editorial, unboxed) -->
+      <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border py-5 lg:grid-cols-4">
         {FACE_PERCEPTION_STUDY.keyMetrics.map((m) => (
-          <div class="rounded-xl border border-border bg-elevated px-4 py-3.5">
-            <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-muted">{m.label}</p>
-            <p class="mt-1 font-serif text-2xl font-medium text-ink tabular-nums">{m.value}</p>
-            <p class="mt-0.5 text-xs text-ink-secondary">{m.note}</p>
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-[0.09em] text-ink-muted">{m.label}</dt>
+            <dd class="mt-1 font-serif text-2xl font-medium text-ink tabular-nums">{m.value}</dd>
+            <dd class="mt-0.5 text-xs text-ink-secondary">{m.note}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      <!-- Interactive Chart -->
+      <!-- Interactive Empirical Chart (Flagship Artifact Card) -->
       <div class="mt-7">
-        <ResearchChart />
+        <ResearchChart uid="home" />
       </div>
 
-      <!-- Research to AI Evaluation Bridge -->
-      <div class="mt-6 grid gap-4 md:grid-cols-12">
-        <div class="md:col-span-8 rounded-2xl border border-sage/25 bg-sage-soft/55 p-5 sm:p-6">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-sage-dark">
-            Why It Matters · From Cognitive Psychology to AI Evaluation
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-            {FACE_PERCEPTION_STUDY.aiBridge}
-          </p>
-        </div>
-
-        <div class="md:col-span-4 flex flex-col justify-between rounded-2xl border border-border bg-elevated p-5 sm:p-6">
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">Study Protocol</p>
-            <p class="mt-2 text-sm text-ink-secondary">
-              Includes full experimental setup, counterbalanced stimulus sets (60 FACES items), complete ANOVA tables, limitations, and APA citations.
-            </p>
-          </div>
-          <a
-            href={FACE_PERCEPTION_STUDY.slug}
-            class="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-sage bg-elevated px-4 py-2 text-xs font-semibold text-sage hover:bg-sage hover:text-canvas transition-colors"
-          >
-            <span>Open Full Research Write-Up</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
+      <!-- Concise Measurement Takeaway (ruled callout, no duplicate CTA card) -->
+      <div class="mt-7 border-l-2 border-sage-swatch pl-5 py-1 max-w-[70ch]">
+        <p class="font-mono text-[11px] uppercase tracking-[0.11em] text-sage">
+          Measurement Takeaway
+        </p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          {FACE_PERCEPTION_STUDY.measurementTakeaway}
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- OPEN-SOURCE LABS & GRADUATE TRACK -->
+  <!-- OPEN-SOURCE LABS -->
   <section id="labs" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">02 · Open-Source Labs &amp; Ongoing Research</p>
-          <h2 class="mt-2 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
-            Human-AI Evaluation &amp; Quantitative Tools
+          <p class="font-mono text-xs text-sage">Open-Source Benchmarks &amp; Tools</p>
+          <h2 class="mt-1.5 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
+            Evaluation &amp; Quantitative Code
           </h2>
         </div>
         <a
           href={SITE.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-sm font-medium text-sage hover:text-sage-dark transition-colors"
+          class="editorial-link inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-sm font-medium"
         >
-          <span>View all on GitHub</span>
+          <span>All repositories on GitHub</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
         {OPEN_SOURCE_LABS.map((lab) => (
           <article class="card-surface card-surface-hover flex flex-col justify-between rounded-2xl p-6">
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="rounded-full bg-sage-soft px-3 py-1 font-mono text-[10.5px] font-medium text-sage-dark">
-                  {lab.badge}
-                </span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px]">
+                <span class="font-medium text-sage">{lab.statusLabel}</span>
                 <a
                   href={lab.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-mono text-[11px] text-ink-muted hover:text-sage transition-colors"
+                  class="whitespace-nowrap text-ink-muted hover:text-ink active:text-coral-ink transition-colors"
                 >
                   {lab.repoName} ↗
                 </a>
               </div>
 
-              <h3 class="mt-4 font-serif text-xl font-medium leading-snug text-ink">
+              <h3 class="mt-3.5 font-serif text-[1.35rem] font-medium leading-snug text-ink">
                 <a href={lab.slug} class="hover:text-sage transition-colors">
                   {lab.title}
                 </a>
@@ -215,28 +178,24 @@ import {
               <p class="mt-1 font-mono text-[11px] text-ink-muted">{lab.subtitle}</p>
               <p class="mt-3 text-sm leading-relaxed text-ink-secondary">{lab.summary}</p>
 
-              <ul class="mt-4 space-y-1.5 border-t border-border/75 pt-3.5 text-xs leading-relaxed text-ink-secondary">
+              <ul class="mt-4 space-y-2 border-t border-border/80 pt-4 text-xs leading-relaxed text-ink-secondary">
                 {lab.highlights.map((h) => (
                   <li class="flex gap-2">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage/65" aria-hidden="true"></span>
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage-swatch" aria-hidden="true"></span>
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div class="mt-5 pt-4 border-t border-border/75">
-              <div class="flex flex-wrap gap-1.5">
-                {lab.stack.map((tech) => (
-                  <span class="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[10.5px] text-ink-secondary">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <div class="mt-4 flex flex-wrap items-center gap-3">
+            <div class="mt-5 border-t border-border/80 pt-4">
+              <p class="font-mono text-[11px] text-ink-muted">
+                {lab.stack.join(' · ')}
+              </p>
+              <div class="mt-4 flex flex-wrap items-center gap-4">
                 <a
                   href={lab.slug}
-                  class="inline-flex items-center gap-1.5 rounded-full bg-sage px-4 py-1.5 text-xs font-medium text-canvas hover:bg-sage-dark transition-colors"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-canvas hover:bg-ink-deep active:ring-2 active:ring-coral transition-colors"
                 >
                   <span>Explore Project</span>
                   <span aria-hidden="true">→</span>
@@ -245,107 +204,77 @@ import {
                   href={lab.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-sage transition-colors"
+                  class="editorial-link text-xs font-medium"
                 >
-                  <span>GitHub Source</span>
-                  <span aria-hidden="true">↗</span>
+                  GitHub Source ↗
                 </a>
               </div>
             </div>
           </article>
         ))}
       </div>
-
-      <!-- M.A. Thesis Progress Banner -->
-      <article class="mt-5 rounded-2xl border border-border bg-surface/65 p-5 sm:p-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="rounded-full border border-sage/30 bg-elevated px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-sage-dark">
-              Graduate Thesis · In Progress
-            </span>
-            <span class="font-mono text-xs text-ink-muted">An-Najah National University · 2026–2028</span>
-          </div>
-          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
-            Currently formulating my M.A. thesis hypothesis in Clinical Psychology alongside clinical practicum at Irfad Emergency Center. Study design and findings will be added here as the thesis progresses.
-          </p>
-        </div>
-      </article>
     </div>
   </section>
 
-  <!-- CLINICAL & APPLIED EXPERIENCE -->
+  <!-- CLINICAL & APPLIED EXPERIENCE (De-carded 2-column academic timeline) -->
   <section id="experience" class="scroll-mt-24 border-t border-border bg-surface/45 py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <div class="max-w-2xl">
-        <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">03 · Clinical &amp; Applied Grounding</p>
-        <h2 class="mt-2 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
-          Experience Across Clinical, Youth &amp; Research Settings
+      <div class="max-w-[62ch]">
+        <h2 class="font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
+          Experience
         </h2>
-        <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-          Hands-on clinical practicum and frontline work with at-risk children and adolescents across multicultural communities—grounding quantitative research in real human complexity.
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+          Clinical practicum and frontline work with at-risk children and adolescents across Arab and Jewish communities in Israel, alongside undergraduate behavioral research.
         </p>
       </div>
 
-      <ol class="mt-10 space-y-5">
+      <ol class="mt-10 divide-y divide-border border-t border-border">
         {EXPERIENCE.map((item) => (
-          <li class="card-surface card-surface-hover rounded-2xl p-6">
-            <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span
-                    class:list={[
-                      'rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-medium',
-                      item.category === 'Clinical Practicum'
-                        ? 'bg-sage-soft text-sage-dark'
-                        : item.category === 'Research'
-                          ? 'bg-clay-soft text-clay'
-                          : 'bg-surface text-ink-muted border border-border',
-                    ]}
-                  >
-                    {item.category}
-                  </span>
-                  {item.scope && (
-                    <span class="font-mono text-[11px] text-ink-muted">{item.scope}</span>
-                  )}
-                </div>
-                <h3 class="mt-2.5 font-serif text-xl font-medium text-ink">{item.role}</h3>
-                <p class="text-sm text-ink-secondary">
-                  {item.organization} <span class="text-ink-muted">· {item.location}</span>
-                </p>
-              </div>
-              <p class="font-mono text-xs text-ink-muted shrink-0 sm:pt-1">{item.period}</p>
+          <li class="grid gap-3 py-6 md:grid-cols-12 md:gap-8">
+            <div class="md:col-span-3">
+              <p class="font-mono text-xs font-medium text-ink tabular-nums">{item.period}</p>
+              <p class="mt-1 font-mono text-[11px] text-sage">{item.category}</p>
+              {item.scope && (
+                <p class="mt-0.5 font-mono text-[11px] text-ink-muted">{item.scope}</p>
+              )}
             </div>
 
-            <ul class="mt-4 space-y-2 border-t border-border/75 pt-4 text-sm leading-relaxed text-ink-secondary">
-              {item.highlights.map((bullet) => (
-                <li class="flex gap-2.5">
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage/65" aria-hidden="true"></span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
+            <div class="md:col-span-9">
+              <h3 class="font-serif text-xl font-medium text-ink">{item.role}</h3>
+              <p class="mt-0.5 text-sm text-ink-secondary">
+                {item.organization} <span class="text-ink-muted">· {item.location}</span>
+              </p>
+              <ul class="mt-3 max-w-[66ch] space-y-1.5 text-sm leading-relaxed text-ink-secondary">
+                {item.highlights.map((bullet) => (
+                  <li class="flex gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage-swatch" aria-hidden="true"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- EDUCATION -->
+  <!-- EDUCATION (De-carded 2-column ruled layout) -->
   <section id="education" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">04 · Academic Training</p>
-      <h2 class="mt-2 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
+      <h2 class="font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
         Education
       </h2>
 
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="mt-8 grid gap-8 md:grid-cols-2 md:gap-10">
         {EDUCATION.map((ed) => (
-          <article class="card-surface rounded-2xl p-6">
-            <p class="font-mono text-xs text-sage">{ed.period}</p>
+          <article class="border-t border-border-strong pt-5">
+            <p class="font-mono text-xs text-sage tabular-nums">{ed.period}</p>
             <h3 class="mt-2 font-serif text-2xl font-medium text-ink">{ed.degree}</h3>
-            <p class="mt-1 text-sm font-medium text-ink-secondary">{ed.institution}</p>
-            <p class="text-xs text-ink-muted">{ed.location}</p>
-            <p class="mt-4 border-t border-border/75 pt-4 text-sm leading-relaxed text-ink-secondary">
+            <p class="mt-1 text-sm font-medium text-ink-secondary">
+              {ed.institution} <span class="font-normal text-ink-muted">· {ed.location}</span>
+            </p>
+            <p class="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-secondary">
               {ed.details}
             </p>
           </article>
@@ -354,29 +283,24 @@ import {
     </div>
   </section>
 
-  <!-- TOOLKIT & LANGUAGES -->
-  <section id="toolkit" class="scroll-mt-24 border-t border-border bg-surface/55 py-16 sm:py-20">
+  <!-- METHODS & LANGUAGES (De-carded ruled columns, zero progress bars) -->
+  <section id="methods" class="scroll-mt-24 border-t border-border bg-surface/55 py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">05 · Methods &amp; Capabilities</p>
-      <h2 class="mt-2 font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
-        Research Toolkit, Clinical Skills &amp; Languages
+      <h2 class="font-serif text-3xl font-medium text-ink sm:text-[2.2rem]">
+        Methods &amp; Languages
       </h2>
 
-      <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      <div class="mt-8 grid gap-10 lg:grid-cols-3">
         <!-- Quantitative & Research -->
-        <div class="card-surface rounded-2xl p-6">
+        <div class="border-t border-border-strong pt-5">
           <h3 class="font-serif text-xl font-medium text-ink">{TOOLKIT.research.title}</h3>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {TOOLKIT.research.tools.map((tool) => (
-              <span class="rounded-lg border border-sage/25 bg-sage-soft/75 px-2.5 py-1 font-mono text-xs font-medium text-sage-dark">
-                {tool}
-              </span>
-            ))}
-          </div>
-          <ul class="mt-5 space-y-2 border-t border-border/75 pt-4 text-sm text-ink-secondary">
+          <p class="mt-2.5 font-mono text-xs font-medium text-sage">
+            {TOOLKIT.research.tools.join(' · ')}
+          </p>
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary">
             {TOOLKIT.research.methods.map((m) => (
               <li class="flex gap-2">
-                <span class="text-sage">·</span>
+                <span class="text-sage-swatch font-bold" aria-hidden="true">·</span>
                 <span>{m}</span>
               </li>
             ))}
@@ -384,120 +308,101 @@ import {
         </div>
 
         <!-- Clinical & Applied -->
-        <div class="card-surface rounded-2xl p-6">
+        <div class="border-t border-border-strong pt-5">
           <h3 class="font-serif text-xl font-medium text-ink">{TOOLKIT.clinical.title}</h3>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {TOOLKIT.clinical.tools.map((skill) => (
-              <span class="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink-secondary">
-                {skill}
-              </span>
-            ))}
-          </div>
-          <ul class="mt-5 space-y-2 border-t border-border/75 pt-4 text-sm text-ink-secondary">
+          <p class="mt-2.5 text-xs font-medium text-sage">
+            {TOOLKIT.clinical.tools.join(' · ')}
+          </p>
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary">
             {TOOLKIT.clinical.methods.map((m) => (
               <li class="flex gap-2">
-                <span class="text-sage">·</span>
+                <span class="text-sage-swatch font-bold" aria-hidden="true">·</span>
                 <span>{m}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <!-- Languages -->
-        <div class="card-surface rounded-2xl p-6">
-          <h3 class="font-serif text-xl font-medium text-ink">Trilingual Mastery</h3>
-          <p class="mt-2 text-xs text-ink-muted">
-            Enables cross-cultural clinical rapport, bilingual/trilingual field interviewing, and multilingual data evaluation.
-          </p>
-          <div class="mt-5 space-y-4">
+        <!-- Languages (No arbitrary percentage bars) -->
+        <div class="border-t border-border-strong pt-5">
+          <h3 class="font-serif text-xl font-medium text-ink">Languages</h3>
+          <dl class="mt-4 divide-y divide-border/80">
             {TOOLKIT.languages.map((lang) => (
-              <div>
-                <div class="flex items-baseline justify-between">
-                  <span class="text-sm font-semibold text-ink">{lang.name}</span>
-                  <span class="font-mono text-xs text-sage">{lang.level}</span>
+              <div class="py-3 first:pt-0 last:pb-0">
+                <div class="flex items-baseline justify-between gap-2">
+                  <dt class="text-sm font-semibold text-ink">{lang.name}</dt>
+                  <dd class="font-mono text-xs text-sage">{lang.level}</dd>
                 </div>
-                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface">
-                  <div class="h-full rounded-full bg-sage" style={`width: ${lang.pct}%`}></div>
-                </div>
-                <p class="mt-1 text-xs text-ink-muted">{lang.note}</p>
+                <dd class="mt-0.5 text-xs leading-relaxed text-ink-muted">{lang.note}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT (Calm, unboxed editorial closing section) -->
   <section id="contact" class="scroll-mt-24 border-t border-border py-16 sm:py-20">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <div class="rounded-3xl border border-border bg-elevated p-8 sm:p-12">
-        <div class="grid gap-8 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-7">
-            <p class="font-mono text-xs uppercase tracking-[0.15em] text-sage">06 · Get in Touch</p>
-            <h2 class="mt-2 font-serif text-3xl font-medium text-ink sm:text-4xl">
-              Let’s connect on research, AI evaluation, or clinical work.
-            </h2>
-            <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
-              {SITE.availabilityNote}
-            </p>
-            <p class="mt-3 font-mono text-xs text-ink-muted">
-              Typical availability: Sun, Tue, Thu (full days) + Mon &amp; Wed (half days) · Written email preferred.
-            </p>
-          </div>
+      <div class="grid gap-10 md:grid-cols-12 md:items-start">
+        <div class="md:col-span-7">
+          <h2 class="font-serif text-3xl font-medium text-ink sm:text-4xl">
+            Contact
+          </h2>
+          <p class="mt-4 max-w-[56ch] text-[0.97rem] leading-relaxed text-ink-secondary">
+            {SITE.availabilityNote}
+          </p>
+          <p class="mt-3 font-mono text-xs text-ink-muted">
+            Weekly availability: Sun, Tue, Thu (full days) + Mon &amp; Wed (half days) · Written email preferred.
+          </p>
+        </div>
 
-          <div class="md:col-span-5 space-y-3">
-            <div class="flex items-center justify-between gap-2 rounded-2xl border border-sage/30 bg-sage-soft/55 px-4 py-3.5">
-              <div class="min-w-0">
-                <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-sage-dark">Direct Email</p>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  class="block truncate font-mono text-sm font-medium text-ink hover:text-sage transition-colors"
-                >
-                  {SITE.email}
-                </a>
-              </div>
+        <div class="md:col-span-5 space-y-5 md:border-l md:border-border md:pl-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.11em] text-ink-muted">Direct Email</p>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2.5">
+              <a
+                href={`mailto:${SITE.email}`}
+                class="font-mono text-sm font-medium text-ink hover:text-sage active:text-coral-ink transition-colors break-all"
+              >
+                {SITE.email}
+              </a>
               <button
                 type="button"
                 id="copy-email-btn"
                 data-email={SITE.email}
-                class="shrink-0 rounded-full border border-sage/30 bg-elevated px-3 py-1.5 text-xs font-medium text-sage-dark hover:bg-sage hover:text-canvas transition-colors"
+                class="shrink-0 rounded-full border border-border-strong bg-elevated px-3.5 py-1 text-xs font-medium text-ink hover:border-ink hover:bg-surface active:border-coral transition-colors"
               >
                 Copy
               </button>
             </div>
+          </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <a
-                href={SITE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between rounded-xl border border-border bg-canvas px-4 py-3 text-sm font-medium text-ink hover:border-sage hover:text-sage transition-colors"
-              >
-                <span>LinkedIn</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={SITE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between rounded-xl border border-border bg-canvas px-4 py-3 text-sm font-medium text-ink hover:border-sage hover:text-sage transition-colors"
-              >
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-sm font-medium">
+            <a
+              href={SITE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-link"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={SITE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-link"
+            >
+              GitHub ↗
+            </a>
             <a
               href={SITE.cvPath}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-sage px-4 py-3 text-sm font-medium text-canvas hover:bg-sage-dark transition-colors"
+              class="editorial-link"
             >
-              <span>Download Research CV (PDF)</span>
-              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M8 2.5v7.5m0 0L5.25 7.25M8 10l2.75-2.75M3 13h10" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              Research CV (PDF) ↓
             </a>
           </div>
         </div>
@@ -515,8 +420,10 @@ import {
           await navigator.clipboard.writeText(email);
           const original = copyBtn.textContent;
           copyBtn.textContent = 'Copied';
+          copyBtn.classList.add('copy-confirmed');
           setTimeout(() => {
             copyBtn.textContent = original;
+            copyBtn.classList.remove('copy-confirmed');
           }, 1800);
         } catch {
           window.location.href = `mailto:${email}`;

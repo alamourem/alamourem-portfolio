@@ -3,17 +3,28 @@ import { FACE_PERCEPTION_STUDY } from '../data/profile';
 
 interface Props {
   compact?: boolean;
+  uid?: string;
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, uid = 'rc' } = Astro.props;
 const { bias, accuracy } = FACE_PERCEPTION_STUDY;
+
+const biasMobileRows = [
+  { group: 'Male Faces', staticVal: '+3.13', staticSd: '5.13', staticPct: 78.3, dynVal: '+0.76', dynSd: '4.19', dynPct: 19.0, neg: false },
+  { group: 'Female Faces', staticVal: '+0.39', staticSd: '5.61', staticPct: 9.8, dynVal: '−0.18', dynSd: '5.70', dynPct: 4.5, neg: true },
+];
+
+const accuracyMobileRows = [
+  { group: 'Male Faces', staticVal: '8.53', staticSd: '3.57', staticPct: 71.1, dynVal: '8.36', dynSd: '2.92', dynPct: 69.7 },
+  { group: 'Female Faces', staticVal: '9.11', staticSd: '3.08', staticPct: 75.9, dynVal: '9.18', dynSd: '3.24', dynPct: 76.5 },
+];
 ---
 
 <div class="rounded-2xl border border-border bg-elevated p-5 sm:p-7" data-research-chart>
   <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4">
     <div>
-      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-        Empirical Results · 2×2 Repeated-Measures ANOVA (N = 17)
+      <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+        2×2 Repeated-Measures ANOVA · N = 17
       </p>
       <h3 class="mt-1 font-serif text-xl font-medium text-ink" data-chart-heading>
         {bias.label}
@@ -28,18 +39,24 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
       <button
         type="button"
         role="tab"
+        id={`${uid}-tab-bias`}
+        aria-controls={`${uid}-panel-bias`}
         aria-selected="true"
+        tabindex="0"
         data-metric-btn="bias"
-        class="rounded-full bg-sage px-3.5 py-1.5 text-xs font-medium text-canvas transition-colors"
+        class="seg-tab rounded-full px-3.5 py-1.5 text-xs font-medium"
       >
         Directional Bias
       </button>
       <button
         type="button"
         role="tab"
+        id={`${uid}-tab-accuracy`}
+        aria-controls={`${uid}-panel-accuracy`}
         aria-selected="false"
+        tabindex="-1"
         data-metric-btn="accuracy"
-        class="rounded-full px-3.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink transition-colors"
+        class="seg-tab rounded-full px-3.5 py-1.5 text-xs font-medium"
       >
         Accuracy (MAE)
       </button>
@@ -48,13 +65,13 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
 
   <!-- Legend + Direction Note -->
   <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
-    <div class="flex items-center gap-5">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
       <span class="inline-flex items-center gap-2">
-        <span class="h-2.5 w-2.5 rounded-xs bg-clay" aria-hidden="true"></span>
+        <span class="h-2.5 w-2.5 rounded-xs bg-ink" aria-hidden="true"></span>
         <span>Static (1s neutral + 1s smile)</span>
       </span>
       <span class="inline-flex items-center gap-2">
-        <span class="h-2.5 w-2.5 rounded-xs bg-sage" aria-hidden="true"></span>
+        <span class="h-2.5 w-2.5 rounded-xs bg-sage-swatch border border-sage/40" aria-hidden="true"></span>
         <span>Dynamic (2s neutral → smile)</span>
       </span>
     </div>
@@ -64,8 +81,15 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
   </div>
 
   <!-- PANEL 1: DIRECTIONAL BIAS -->
-  <div data-metric-panel="bias" class="mt-5">
-    <div class="overflow-x-auto">
+  <div
+    id={`${uid}-panel-bias`}
+    role="tabpanel"
+    aria-labelledby={`${uid}-tab-bias`}
+    data-metric-panel="bias"
+    class="mt-5"
+  >
+    <!-- Desktop SVG Chart -->
+    <div class="hidden sm:block">
       <svg
         viewBox="0 0 640 278"
         class="w-full h-auto"
@@ -73,7 +97,7 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
         aria-label="Bar chart of directional age estimation bias showing Male Static +3.13 years, Male Dynamic +0.76 years, Female Static +0.39 years, and Female Dynamic -0.18 years."
       >
         <!-- Horizontal grid lines (range -1.0 to +4.0, step 1.0, 38px/yr, y(4)=34, y(0)=186) -->
-        <g stroke="#E3DDD1" stroke-width="1">
+        <g stroke="#DDD5C7" stroke-width="1">
           <line x1="64" y1="34" x2="604" y2="34" stroke-dasharray="3 4" />
           <line x1="64" y1="72" x2="604" y2="72" stroke-dasharray="3 4" />
           <line x1="64" y1="110" x2="604" y2="110" stroke-dasharray="3 4" />
@@ -82,15 +106,15 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
         </g>
 
         <!-- Zero-bias baseline -->
-        <line x1="64" y1="186" x2="604" y2="186" stroke="#736E64" stroke-width="1.4" />
+        <line x1="64" y1="186" x2="604" y2="186" stroke="#5E636B" stroke-width="1.4" />
 
         <!-- Y-axis labels -->
-        <g fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="end">
+        <g fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="11.5" text-anchor="end">
           <text x="54" y="38">+4.0</text>
           <text x="54" y="76">+3.0</text>
           <text x="54" y="114">+2.0</text>
           <text x="54" y="152">+1.0</text>
-          <text x="54" y="190" fill="#1F1E1C" font-weight="500">0.0</text>
+          <text x="54" y="190" fill="#30343B" font-weight="500">0.0</text>
           <text x="54" y="228">−1.0</text>
         </g>
 
@@ -99,76 +123,104 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
           x="16"
           y="130"
           transform="rotate(-90 16 130)"
-          fill="#736E64"
+          fill="#5E636B"
           font-family="'Plus Jakarta Sans', sans-serif"
-          font-size="11"
+          font-size="11.5"
           text-anchor="middle"
         >
           Signed Error (Years)
         </text>
 
         <!-- Male Static: +3.13 (y=67.06, h=118.94) -->
-        <rect x="136" y="67.1" width="70" height="118.9" rx="4" fill="#9E5A3C" />
-        <text x="171" y="57" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">+3.13</text>
-        <text x="171" y="43" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 5.13</text>
+        <rect x="136" y="67.1" width="70" height="118.9" rx="4" fill="#30343B" />
+        <text x="171" y="56" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">+3.13</text>
+        <text x="171" y="41" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 5.13</text>
 
         <!-- Male Dynamic: +0.76 (y=157.12, h=28.88) -->
-        <rect x="220" y="157.1" width="70" height="28.9" rx="4" fill="#3F5E4D" />
-        <text x="255" y="147" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">+0.76</text>
-        <text x="255" y="133" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 4.19</text>
+        <rect x="220" y="157.1" width="70" height="28.9" rx="4" fill="#8FAF9B" stroke="#3D5E4D" stroke-opacity="0.4" stroke-width="1" />
+        <text x="255" y="146" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">+0.76</text>
+        <text x="255" y="131" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 4.19</text>
 
         <!-- Female Static: +0.39 (y=171.18, h=14.82) -->
-        <rect x="386" y="171.2" width="70" height="14.8" rx="3" fill="#9E5A3C" />
-        <text x="421" y="161" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">+0.39</text>
-        <text x="421" y="147" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 5.61</text>
+        <rect x="386" y="171.2" width="70" height="14.8" rx="3" fill="#30343B" />
+        <text x="421" y="160" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">+0.39</text>
+        <text x="421" y="145" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 5.61</text>
 
         <!-- Female Dynamic: -0.18 (y=186, h=6.84) -->
-        <rect x="470" y="186" width="70" height="7.5" rx="2.5" fill="#3F5E4D" />
-        <text x="505" y="210" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">−0.18</text>
-        <text x="505" y="223" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 5.70</text>
+        <rect x="470" y="186" width="70" height="7.5" rx="2.5" fill="#8FAF9B" stroke="#3D5E4D" stroke-opacity="0.4" stroke-width="1" />
+        <text x="505" y="211" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">−0.18</text>
+        <text x="505" y="226" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 5.70</text>
 
-        <!-- Subtle annotation badge -->
+        <!-- Subtle annotation callout -->
         <g>
-          <rect x="234" y="64" width="136" height="24" rx="12" fill="#E5EDE8" stroke="#C4D6CB" stroke-width="1" />
-          <text x="302" y="79.5" text-anchor="middle" fill="#2E4739" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600">
+          <rect x="230" y="64" width="150" height="26" rx="13" fill="#E6EFE9" stroke="#8FAF9B" stroke-width="1" />
+          <text x="305" y="81" text-anchor="middle" fill="#2D493B" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">
             −2.37 yrs shift on male
           </text>
         </g>
 
         <!-- X-axis category labels -->
-        <text x="213" y="256" text-anchor="middle" fill="#1F1E1C" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
+        <text x="213" y="258" text-anchor="middle" fill="#30343B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
           Male Faces
         </text>
-        <text x="463" y="256" text-anchor="middle" fill="#1F1E1C" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
+        <text x="463" y="258" text-anchor="middle" fill="#30343B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
           Female Faces
         </text>
       </svg>
     </div>
 
-    <div class="mt-4 grid gap-2.5 sm:grid-cols-3">
+    <!-- Dedicated Mobile Bar Comparison (full-size legible numbers at 390px) -->
+    <div class="sm:hidden space-y-5">
+      <p class="inline-block rounded-md border border-sage-swatch/60 bg-sage-soft px-2.5 py-1 text-xs font-medium text-sage-dark">
+        Dynamic motion reduced male overestimation by 2.37 yrs
+      </p>
+      {biasMobileRows.map((r) => (
+        <div class="space-y-2.5 border-t border-border/80 pt-3.5">
+          <p class="text-sm font-semibold text-ink">{r.group}</p>
+          <div class="space-y-1">
+            <div class="flex items-baseline justify-between text-xs tabular-nums">
+              <span class="text-ink-secondary">Static</span>
+              <span class="font-mono font-medium text-ink">{r.staticVal} yrs <span class="text-ink-muted font-normal">(SD {r.staticSd})</span></span>
+            </div>
+            <div class="h-2.5 w-full rounded-xs bg-surface overflow-hidden">
+              <div class="h-full rounded-xs bg-ink" style={`width: ${r.staticPct}%`}></div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-baseline justify-between text-xs tabular-nums">
+              <span class="text-ink-secondary">Dynamic</span>
+              <span class="font-mono font-medium text-ink">
+                {r.dynVal} yrs <span class="text-ink-muted font-normal">(SD {r.dynSd}{r.neg ? ', under' : ''})</span>
+              </span>
+            </div>
+            <div class="h-2.5 w-full rounded-xs bg-surface overflow-hidden">
+              <div class="h-full rounded-xs bg-sage-swatch border border-sage/40" style={`width: ${Math.max(r.dynPct, 5)}%`}></div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-5 grid gap-3 border-t border-border pt-4 sm:grid-cols-3">
       {bias.anova.map((row) => (
         <div
           class:list={[
-            'rounded-xl border px-3.5 py-2.5',
-            row.significant
-              ? 'border-sage/30 bg-sage-soft/70'
-              : 'border-border bg-surface/65',
+            'border-l-2 pl-3 py-0.5',
+            row.significant ? 'border-sage' : 'border-border-strong',
           ]}
         >
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-baseline justify-between gap-2">
             <span class="text-xs font-semibold text-ink">{row.factor}</span>
             <span
               class:list={[
-                'rounded-full px-2 py-0.5 font-mono text-[10px] font-medium',
-                row.significant
-                  ? 'bg-sage text-canvas'
-                  : 'bg-border/70 text-ink-muted',
+                'font-mono text-[11px] font-medium',
+                row.significant ? 'text-sage-dark' : 'text-ink-muted',
               ]}
             >
               {row.significant ? 'p < .05' : 'n.s.'}
             </span>
           </div>
-          <p class="mt-1 font-mono text-[10.5px] tracking-tight text-ink-secondary tabular-nums">{row.stat}</p>
+          <p class="mt-0.5 font-mono text-[11px] tracking-tight text-ink-secondary tabular-nums">{row.stat}</p>
         </div>
       ))}
     </div>
@@ -181,8 +233,15 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
   </div>
 
   <!-- PANEL 2: OVERALL ACCURACY (MAE) -->
-  <div data-metric-panel="accuracy" class="mt-5 hidden">
-    <div class="overflow-x-auto">
+  <div
+    id={`${uid}-panel-accuracy`}
+    role="tabpanel"
+    aria-labelledby={`${uid}-tab-accuracy`}
+    data-metric-panel="accuracy"
+    class="mt-5 hidden"
+  >
+    <!-- Desktop SVG Chart -->
+    <div class="hidden sm:block">
       <svg
         viewBox="0 0 640 278"
         class="w-full h-auto"
@@ -190,7 +249,7 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
         aria-label="Bar chart of mean absolute age estimation error showing Male Static 8.53 years, Male Dynamic 8.36 years, Female Static 9.11 years, and Female Dynamic 9.18 years."
       >
         <!-- Horizontal grid lines (range 0 to 12, step 3, 15.833px/yr, y(12)=34, y(0)=224) -->
-        <g stroke="#E3DDD1" stroke-width="1">
+        <g stroke="#DDD5C7" stroke-width="1">
           <line x1="64" y1="34" x2="604" y2="34" stroke-dasharray="3 4" />
           <line x1="64" y1="81.5" x2="604" y2="81.5" stroke-dasharray="3 4" />
           <line x1="64" y1="129" x2="604" y2="129" stroke-dasharray="3 4" />
@@ -198,19 +257,19 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
         </g>
 
         <!-- Zero baseline -->
-        <line x1="64" y1="224" x2="604" y2="224" stroke="#736E64" stroke-width="1.4" />
+        <line x1="64" y1="224" x2="604" y2="224" stroke="#5E636B" stroke-width="1.4" />
 
         <!-- Overall mean dashed line (8.80 yrs -> y=84.7) -->
-        <line x1="64" y1="84.7" x2="604" y2="84.7" stroke="#736E64" stroke-width="1.1" stroke-dasharray="5 5" opacity="0.7" />
+        <line x1="64" y1="84.7" x2="604" y2="84.7" stroke="#5E636B" stroke-width="1.1" stroke-dasharray="5 5" opacity="0.75" />
         <g>
-          <line x1="452" y1="18" x2="474" y2="18" stroke="#736E64" stroke-width="1.2" stroke-dasharray="4 3" />
-          <text x="480" y="21.5" text-anchor="start" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="10">
+          <line x1="444" y1="18" x2="466" y2="18" stroke="#5E636B" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="472" y="21.5" text-anchor="start" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">
             Grand mean ≈ 8.80 yrs
           </text>
         </g>
 
         <!-- Y-axis labels -->
-        <g fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="end">
+        <g fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="11.5" text-anchor="end">
           <text x="54" y="38">12</text>
           <text x="54" y="85.5">9</text>
           <text x="54" y="133">6</text>
@@ -222,54 +281,80 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
           x="16"
           y="130"
           transform="rotate(-90 16 130)"
-          fill="#736E64"
+          fill="#5E636B"
           font-family="'Plus Jakarta Sans', sans-serif"
-          font-size="11"
+          font-size="11.5"
           text-anchor="middle"
         >
           Mean Absolute Error (Years)
         </text>
 
         <!-- Male Static: 8.53 (y=88.94, h=135.06) -->
-        <rect x="136" y="88.9" width="70" height="135.1" rx="4" fill="#9E5A3C" />
-        <text x="171" y="79" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">8.53</text>
-        <text x="171" y="65" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 3.57</text>
+        <rect x="136" y="88.9" width="70" height="135.1" rx="4" fill="#30343B" />
+        <text x="171" y="78" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">8.53</text>
+        <text x="171" y="63" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 3.57</text>
 
         <!-- Male Dynamic: 8.36 (y=91.63, h=132.37) -->
-        <rect x="220" y="91.6" width="70" height="132.4" rx="4" fill="#3F5E4D" />
-        <text x="255" y="82" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">8.36</text>
-        <text x="255" y="68" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 2.92</text>
+        <rect x="220" y="91.6" width="70" height="132.4" rx="4" fill="#8FAF9B" stroke="#3D5E4D" stroke-opacity="0.4" stroke-width="1" />
+        <text x="255" y="81" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">8.36</text>
+        <text x="255" y="66" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 2.92</text>
 
         <!-- Female Static: 9.11 (y=79.76, h=144.24) -->
-        <rect x="386" y="79.8" width="70" height="144.2" rx="4" fill="#9E5A3C" />
-        <text x="421" y="70" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">9.11</text>
-        <text x="421" y="56" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 3.08</text>
+        <rect x="386" y="79.8" width="70" height="144.2" rx="4" fill="#30343B" />
+        <text x="421" y="69" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">9.11</text>
+        <text x="421" y="54" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 3.08</text>
 
         <!-- Female Dynamic: 9.18 (y=78.65, h=145.35) -->
-        <rect x="470" y="78.7" width="70" height="145.3" rx="4" fill="#3F5E4D" />
-        <text x="505" y="69" text-anchor="middle" fill="#1F1E1C" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500">9.18</text>
-        <text x="505" y="55" text-anchor="middle" fill="#736E64" font-family="'JetBrains Mono', monospace" font-size="9.5">SD 3.24</text>
+        <rect x="470" y="78.7" width="70" height="145.3" rx="4" fill="#8FAF9B" stroke="#3D5E4D" stroke-opacity="0.4" stroke-width="1" />
+        <text x="505" y="68" text-anchor="middle" fill="#30343B" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500">9.18</text>
+        <text x="505" y="53" text-anchor="middle" fill="#5E636B" font-family="'JetBrains Mono', monospace" font-size="10.5">SD 3.24</text>
 
         <!-- X-axis category labels -->
-        <text x="213" y="256" text-anchor="middle" fill="#1F1E1C" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
+        <text x="213" y="258" text-anchor="middle" fill="#30343B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
           Male Faces
         </text>
-        <text x="463" y="256" text-anchor="middle" fill="#1F1E1C" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
+        <text x="463" y="258" text-anchor="middle" fill="#30343B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">
           Female Faces
         </text>
       </svg>
     </div>
 
-    <div class="mt-4 grid gap-2.5 sm:grid-cols-3">
-      {accuracy.anova.map((row) => (
-        <div class="rounded-xl border border-border bg-surface/65 px-3.5 py-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-ink">{row.factor}</span>
-            <span class="rounded-full bg-border/70 px-2 py-0.5 font-mono text-[10px] font-medium text-ink-muted">
-              n.s.
-            </span>
+    <!-- Dedicated Mobile Bar Comparison (MAE) -->
+    <div class="sm:hidden space-y-5">
+      <p class="font-mono text-xs text-ink-muted">Grand mean ≈ 8.80 yrs MAE across all conditions</p>
+      {accuracyMobileRows.map((r) => (
+        <div class="space-y-2.5 border-t border-border/80 pt-3.5">
+          <p class="text-sm font-semibold text-ink">{r.group}</p>
+          <div class="space-y-1">
+            <div class="flex items-baseline justify-between text-xs tabular-nums">
+              <span class="text-ink-secondary">Static</span>
+              <span class="font-mono font-medium text-ink">{r.staticVal} yrs <span class="text-ink-muted font-normal">(SD {r.staticSd})</span></span>
+            </div>
+            <div class="h-2.5 w-full rounded-xs bg-surface overflow-hidden">
+              <div class="h-full rounded-xs bg-ink" style={`width: ${r.staticPct}%`}></div>
+            </div>
           </div>
-          <p class="mt-1 font-mono text-[10.5px] tracking-tight text-ink-secondary tabular-nums">{row.stat}</p>
+          <div class="space-y-1">
+            <div class="flex items-baseline justify-between text-xs tabular-nums">
+              <span class="text-ink-secondary">Dynamic</span>
+              <span class="font-mono font-medium text-ink">{r.dynVal} yrs <span class="text-ink-muted font-normal">(SD {r.dynSd})</span></span>
+            </div>
+            <div class="h-2.5 w-full rounded-xs bg-surface overflow-hidden">
+              <div class="h-full rounded-xs bg-sage-swatch border border-sage/40" style={`width: ${r.dynPct}%`}></div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-5 grid gap-3 border-t border-border pt-4 sm:grid-cols-3">
+      {accuracy.anova.map((row) => (
+        <div class="border-l-2 border-border-strong pl-3 py-0.5">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-xs font-semibold text-ink">{row.factor}</span>
+            <span class="font-mono text-[11px] font-medium text-ink-muted">n.s.</span>
+          </div>
+          <p class="mt-0.5 font-mono text-[11px] tracking-tight text-ink-secondary tabular-nums">{row.stat}</p>
         </div>
       ))}
     </div>
@@ -284,41 +369,49 @@ const { bias, accuracy } = FACE_PERCEPTION_STUDY;
 
 <script is:inline>
   document.querySelectorAll('[data-research-chart]').forEach((root) => {
-    const buttons = root.querySelectorAll('[data-metric-btn]');
-    const panels = root.querySelectorAll('[data-metric-panel]');
+    const buttons = Array.from(root.querySelectorAll('[data-metric-btn]'));
+    const panels = Array.from(root.querySelectorAll('[data-metric-panel]'));
     const heading = root.querySelector('[data-chart-heading]');
     const note = root.querySelector('[data-direction-note]');
 
     const meta = {
       bias: {
         title: 'Directional Bias (Signed Error)',
-        note: 'Positive values = overestimating age; negative values = underestimating age; 0 = unbiased.',
+        note: 'Positive = overestimating age; negative = underestimating; 0 = unbiased.',
       },
       accuracy: {
         title: 'Mean Absolute Error (Accuracy)',
-        note: 'Lower values indicate higher accuracy (closer to actual age).',
+        note: 'Lower values = closer to actual age.',
       },
     };
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-metric-btn');
-        if (!key || !meta[key]) return;
+    const activate = (key) => {
+      if (!key || !meta[key]) return;
+      buttons.forEach((b) => {
+        const active = b.getAttribute('data-metric-btn') === key;
+        b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-metric-panel') !== key);
+      });
+      if (heading) heading.textContent = meta[key].title;
+      if (note) note.textContent = meta[key].note;
+    };
 
-        buttons.forEach((b) => {
-          const active = b.getAttribute('data-metric-btn') === key;
-          b.setAttribute('aria-selected', String(active));
-          b.classList.toggle('bg-sage', active);
-          b.classList.toggle('text-canvas', active);
-          b.classList.toggle('text-ink-secondary', !active);
-        });
-
-        panels.forEach((panel) => {
-          panel.classList.toggle('hidden', panel.getAttribute('data-metric-panel') !== key);
-        });
-
-        if (heading) heading.textContent = meta[key].title;
-        if (note) note.textContent = meta[key].note;
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(btn.getAttribute('data-metric-btn')));
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % buttons.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + buttons.length) % buttons.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = buttons.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          buttons[nextIdx].focus();
+          activate(buttons[nextIdx].getAttribute('data-metric-btn'));
+        }
       });
     });
   });

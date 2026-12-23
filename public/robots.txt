@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alamourem.com/sitemap-index.xml
+Sitemap: https://alamourem.com/sitemap.xml
