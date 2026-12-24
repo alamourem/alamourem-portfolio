@@ -22,7 +22,7 @@ const ogImage = new URL(SITE.ogImagePath, SITE.domain).toString();
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
@@ -106,41 +106,15 @@ const ogImage = new URL(SITE.ogImagePath, SITE.domain).toString();
               <path d="M8 2.5v7.5m0 0L5.25 7.25M8 10l2.75-2.75M3 13h10" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <button
-            type="button"
-            id="mobile-menu-toggle"
-            aria-expanded="false"
-            aria-controls="mobile-nav"
-            aria-label="Toggle navigation menu"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-ink hover:bg-surface active:border-coral"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke-linecap="round" />
-            </svg>
-          </button>
         </div>
       </div>
-
-      <nav
-        id="mobile-nav"
-        aria-label="Mobile navigation"
-        class="hidden md:hidden border-t border-border bg-elevated px-6 py-4"
-      >
-        <div class="flex flex-col gap-2.5 text-sm text-ink-secondary">
-          <a href="/#research" class="mobile-nav-link py-1.5 hover:text-ink">Research</a>
-          <a href="/#experience" class="mobile-nav-link py-1.5 hover:text-ink">Experience</a>
-          <a href="/#education" class="mobile-nav-link py-1.5 hover:text-ink">Education</a>
-          <a href="/#methods" class="mobile-nav-link py-1.5 hover:text-ink">Methods &amp; Languages</a>
-          <a href="/#contact" class="mobile-nav-link py-1.5 hover:text-ink">Contact</a>
-        </div>
-      </nav>
     </header>
 
     <main id="main-content" class="flex-1">
       <slot />
     </main>
 
-    <footer class="mt-16 border-t border-border bg-surface/65">
+    <footer class="site-footer-mobile-clearance mt-16 border-t border-border bg-surface/65">
       <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
           <p class="font-serif text-[0.98rem] text-ink">{SITE.name}</p>
@@ -156,22 +130,186 @@ const ogImage = new URL(SITE.ogImagePath, SITE.domain).toString();
       </div>
     </footer>
 
+    <!-- Fixed Mobile Bottom Reference Bar -->
+    <nav
+      id="mobile-bottom-nav"
+      aria-label="Mobile section navigation"
+      class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-border bg-elevated/95 backdrop-blur-md shadow-[0_-4px_20px_-10px_rgba(48,52,59,0.14)] md:hidden"
+    >
+      <div class="mx-auto grid max-w-lg grid-cols-6">
+        <a
+          href="/"
+          data-section="about"
+          class="mobile-bottom-nav-item flex min-h-[58px] flex-col items-center justify-center gap-1 px-0.5 pt-2 pb-1.5"
+        >
+          <svg class="h-[19px] w-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" />
+          </svg>
+          <span class="text-[10px] leading-none tracking-[-0.01em] whitespace-nowrap">About</span>
+        </a>
+
+        <a
+          href="/#research"
+          data-section="research"
+          class="mobile-bottom-nav-item flex min-h-[58px] flex-col items-center justify-center gap-1 px-0.5 pt-2 pb-1.5"
+        >
+          <svg class="h-[19px] w-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19h16" />
+            <path d="M7 16v-4" />
+            <path d="M12 16V7" />
+            <path d="M17 16v-6" />
+          </svg>
+          <span class="text-[10px] leading-none tracking-[-0.01em] whitespace-nowrap">Research</span>
+        </a>
+
+        <a
+          href="/#experience"
+          data-section="experience"
+          class="mobile-bottom-nav-item flex min-h-[58px] flex-col items-center justify-center gap-1 px-0.5 pt-2 pb-1.5"
+        >
+          <svg class="h-[19px] w-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="7.5" width="17" height="12" rx="2" />
+            <path d="M8.5 7.5V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5v2" />
+            <path d="M3.5 12.5h17" />
+          </svg>
+          <span class="text-[10px] leading-none tracking-[-0.01em] whitespace-nowrap">Experience</span>
+        </a>
+
+        <a
+          href="/#education"
+          data-section="education"
+          class="mobile-bottom-nav-item flex min-h-[58px] flex-col items-center justify-center gap-1 px-0.5 pt-2 pb-1.5"
+        >
+          <svg class="h-[19px] w-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z" />
+            <path d="M6.5 11.5v4.5c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.5" />
+            <path d="M21.5 9.5v5" />
+          </svg>
+          <span class="text-[10px] leading-none tracking-[-0.01em] whitespace-nowrap">Education</span>
+        </a>
+
+        <a
+          href="/#methods"
+          data-section="methods"
+          class="mobile-bottom-nav-item flex min-h-[58px] flex-col items-center justify-center gap-1 px-0.5 pt-2 pb-1.5"
+        >
+          <svg class="h-[19px] w-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h10" />
+            <path d="M18 7h2" />
+            <circle cx="16" cy="7" r="2" />
+            <path d="M4 12h2" />
+            <path d="M10 12h10" />
+            <circle cx="8" cy="12" r="2" />
+            <path d="M4 17h11" />
+            <path d="M19 17h1" />
+            <circle cx="17" cy="17" r="2" />
+          </svg>
+          <span class="text-[10px] leading-none tracking-[-0.01em] whitespace-nowrap">Methods</span>
+        </a>
+
+        <a
+          href="/#contact"
+          data-section="contact"
+          class="mobile-bottom-nav-item flex min-h-[58px] flex-col items-center justify-center gap-1 px-0.5 pt-2 pb-1.5"
+        >
+          <svg class="h-[19px] w-[19px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+            <path d="m4.5 7 7.5 5.5L19.5 7" />
+          </svg>
+          <span class="text-[10px] leading-none tracking-[-0.01em] whitespace-nowrap">Contact</span>
+        </a>
+      </div>
+    </nav>
+
     <script is:inline>
-      const menuBtn = document.getElementById('mobile-menu-toggle');
-      const mobileNav = document.getElementById('mobile-nav');
-      if (menuBtn && mobileNav) {
-        menuBtn.addEventListener('click', () => {
-          const isOpen = !mobileNav.classList.contains('hidden');
-          mobileNav.classList.toggle('hidden', isOpen);
-          menuBtn.setAttribute('aria-expanded', String(!isOpen));
-        });
-        mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
-          link.addEventListener('click', () => {
-            mobileNav.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
+      (() => {
+        const bottomNav = document.getElementById('mobile-bottom-nav');
+        if (!bottomNav) return;
+
+        const links = Array.from(bottomNav.querySelectorAll('[data-section]'));
+        const setActive = (activeId) => {
+          links.forEach((link) => {
+            if (link.getAttribute('data-section') === activeId) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        const path = window.location.pathname;
+        const isHome = path === '/' || path === '/index.html';
+
+        if (!isHome) {
+          if (path.startsWith('/research')) {
+            setActive('research');
+          }
+          return;
+        }
+
+        const sectionIds = ['about', 'research', 'experience', 'education', 'methods', 'contact'];
+        const sections = sectionIds
+          .map((id) => ({ id, el: document.getElementById(id) }))
+          .filter((item) => item.el !== null);
+
+        const updateActiveFromScroll = () => {
+          if (window.scrollY < 40) {
+            setActive('about');
+            return;
+          }
+
+          const docEl = document.documentElement;
+          if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 24) {
+            setActive('contact');
+            return;
+          }
+
+          const offset = Math.min(window.innerHeight * 0.32, 220);
+          let current = 'about';
+          for (const { id, el } of sections) {
+            if (el.getBoundingClientRect().top <= offset) {
+              current = id;
+            }
+          }
+          setActive(current);
+        };
+
+        let ticking = false;
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(() => {
+              updateActiveFromScroll();
+              ticking = false;
+            });
+          }
+        };
+
+        links.forEach((link) => {
+          link.addEventListener('click', (event) => {
+            const targetId = link.getAttribute('data-section');
+            if (!targetId) return;
+
+            if (targetId === 'about') {
+              event.preventDefault();
+              const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+              if (window.location.hash) {
+                history.replaceState(null, '', '/');
+              }
+              setActive('about');
+            } else {
+              setActive(targetId);
+            }
           });
         });
-      }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        window.addEventListener('hashchange', updateActiveFromScroll);
+        updateActiveFromScroll();
+      })();
     </script>
   </body>
 </html>
